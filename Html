@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfólio Anatômico – 1º Semestre</title>
+  <meta name="description" content="Portfólio anatômico do 1º semestre com planos anatômicos, huesos, ATM, materiais/apps e vídeos com relevância clínica." />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb; /* azul destaque */
+      --primary-weak: #dbeafe;
+      --ring: rgba(37, 99, 235, 0.25);
+      --card: #ffffff;
+      --shadow: 0 10px 25px rgba(2, 6, 23, 0.08);
+      --radius: 16px;
+      --radius-lg: 20px;
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(8px);
+      background: rgba(255,255,255,0.85);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .nav-inner { max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: radial-gradient(circle at 30% 30%, var(--primary), #0ea5e9); box-shadow: var(--shadow); position: relative; }
+    .brand-icon::after { content:""; position:absolute; inset:8px; border-radius: 6px; background: #fff3; }
+    .brand-name { font-weight: 800; letter-spacing: .2px; color: var(--text); }
+
+    .menu { display: flex; align-items: center; gap: 4px; }
+    .menu > li { list-style: none; position: relative; }
+    .menu > li > a, .menu > li > button {
+      appearance: none; border: 0; background: transparent; cursor: pointer;
+      padding: 10px 12px; border-radius: 10px; font-weight: 600; color: var(--muted);
+    }
+    .menu > li > a:hover, .menu > li > button:hover { background: var(--primary-weak); color: var(--primary); }
+
+    /* Dropdown */
+    .dropdown { position: absolute; top: 44px; left: 0; min-width: 240px; background: var(--surface); border: 1px solid #e5e7eb; border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px; display: none; }
+    .dropdown a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .dropdown a small { display:block; font-weight: 500; color: var(--muted); }
+    .dropdown a:hover { background: #f1f5f9; }
+    .menu > li:focus-within .dropdown, .menu > li:hover .dropdown { display: block; }
+
+    /* Mobile menu */
+    .burger { display: none; border: 0; background: var(--surface); border-radius: 12px; padding: 8px 10px; box-shadow: 0 1px 0 #e5e7eb inset; }
+    .burger span { display:block; width: 22px; height: 2px; background:#0f172a; margin: 4px 0; border-radius: 2px; }
+    @media (max-width: 860px) {
+      .menu { display: none; position: fixed; top: 64px; right: 16px; left: 16px; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid #e5e7eb; padding: 8px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+      .menu.open { display: flex; }
+      .dropdown { position: static; box-shadow: none; border: 0; display: block; }
+      .burger { display: inline-flex; }
+    }
+
+    /* HERO */
+    .hero { max-width: var(--maxw); margin: 28px auto; padding: 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+    .hero-card { background: var(--surface); border: 1px solid #e5e7eb; border-radius: 24px; padding: 30px; box-shadow: var(--shadow); }
+    .eyebrow { font-weight: 800; color: var(--primary); letter-spacing: .6px; text-transform: uppercase; font-size: 12px; }
+    h1 { margin: 6px 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+    .lead { color: var(--muted); font-size: 18px; }
+    .cta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding: 12px 16px; border-radius: 12px; border:1px solid transparent; background: var(--primary); color: white; text-decoration: none; font-weight: 700; box-shadow: 0 10px 20px var(--ring); }
+    .btn.secondary { background: #ffffff; color: var(--primary); border-color: var(--primary-weak); }
+    .illustration { aspect-ratio: 16/11; border-radius: 24px; background: radial-gradient(1200px 400px at 20% 20%, var(--primary-weak), transparent), linear-gradient(135deg, #f0f9ff, #fff); border: 1px solid #e5e7eb; box-shadow: var(--shadow); display: grid; place-items: center; font-weight: 800; color: var(--muted); }
+
+    /* SECTIONS */
+    section { scroll-margin-top: 90px; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
+    .section-head { display:flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .section-head h2 { margin: 0; font-size: clamp(22px, 3.4vw, 32px); }
+    .muted { color: var(--muted); }
+
+    /* Cards grid */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid #e5e7eb; border-radius: var(--radius); box-shadow: var(--shadow); overflow: clip; }
+    .card-media { aspect-ratio: 16/10; background: #eff6ff; border-bottom: 1px solid #e5e7eb; display: grid; place-items: center; font-weight: 700; color: var(--primary); }
+    .card-body { padding: 14px 14px 18px; }
+    .chip { display:inline-block; padding: 4px 10px; font-size:12px; border-radius: 999px; background: var(--primary-weak); color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+
+    /* Columns */
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width: 860px) { .col-4, .col-6 { grid-column: span 12; } }
+
+    /* Footer */
+    footer { margin-top: 40px; background: #eef2f7; border-top: 1px solid #e5e7eb; }
+    .footer-inner { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px; color: #334155; font-size: 14px; }
+
+    /* Utilities */
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .divider { height: 1px; background: #e5e7eb; margin: 16px 0; }
+    a.anchor { text-decoration: none; color: inherit; }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="nav" aria-label="Principal">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span class="brand-name">Portfólio Anatômico</span>
+      </a>
+
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="menu" class="menu" role="menubar">
+        <li role="none">
+          <a role="menuitem" href="#inicio">Início</a>
+        </li>
+
+        <li role="none">
+          <button role="menuitem" aria-haspopup="true" aria-expanded="false">Planos</button>
+          <div class="dropdown" role="menu" aria-label="Planos anatômicos">
+            <a href="#plano-sagital">Sagital <small>Divide direita/esquerda</small></a>
+            <a href="#plano-coronal">Coronal <small>Anterior/Posterior</small></a>
+            <a href="#plano-transversal">Transversal <small>Superior/Inferior</small></a>
+            <a href="#plano-obliquo">Oblíquo <small>Cortes angulados</small></a>
+          </div>
+        </li>
+
+        <li role="none">
+          <button role="menuitem" aria-haspopup="true" aria-expanded="false">Huesos</button>
+          <div class="dropdown" role="menu" aria-label="Huesos">
+            <a href="#huesos-cranio">Crânio</a>
+            <a href="#huesos-coluna">Coluna Vertebral</a>
+            <a href="#huesos-torax">Tórax</a>
+            <a href="#huesos-ms">Membros Superiores</a>
+            <a href="#huesos-mi">Membros Inferiores</a>
+          </div>
+        </li>
+
+        <li role="none">
+          <a role="menuitem" href="#atm">ATM</a>
+        </li>
+        <li role="none">
+          <a role="menuitem" href="#materiais">Materiais & Apps</a>
+        </li>
+        <li role="none">
+          <a role="menuitem" href="#videos">Vídeos</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">Medicina • 1º semestre</div>
+      <h1>Portfólio Anatômico com foco clínico</h1>
+      <p class="lead">Planos anatômicos, huesos e ATM apresentados com design limpo, materiais reciclados/apps gratuitos e vídeos que conectam anatomia à prática clínica.</p>
+      <div class="cta">
+        <a class="btn" href="#planos">Explorar conteúdo</a>
+        <a class="btn secondary" href="#materiais">Ver materiais & apps</a>
+      </div>
+    </div>
+    <div class="illustration" aria-hidden="true">Ilustração / Banner</div>
+  </header>
+
+  <!-- PLANOS ANATÔMICOS -->
+  <section id="planos" class="wrap" aria-labelledby="planos-title">
+    <div class="section-head">
+      <h2 id="planos-title">Planos Anatômicos</h2>
+      <p class="muted">Definições essenciais + relevância clínica em imagem</p>
+    </div>
+
+    <div class="grid">
+      <!-- Sagital -->
+      <article id="plano-sagital" class="card col-6" aria-labelledby="sagital-title">
+        <div class="card-media">Imagem – Plano Sagital</div>
+        <div class="card-body">
+          <span class="chip">Sagital</span>
+          <h3 id="sagital-title">Plano Sagital</h3>
+          <p>Divide o corpo em direita e esquerda. Útil para avaliar assimetrias e cortes de RM do crânio e coluna.</p>
+          <div class="divider"></div>
+          <p class="muted"><strong>Exemplo clínico:</strong> avaliação do septo nasal e alinhamento vertebral.</p>
+        </div>
+      </article>
+
+      <!-- Coronal -->
+      <article id="plano-coronal" class="card col-6" aria-labelledby="coronal-title">
+        <div class="card-media">Imagem – Plano Coronal</div>
+        <div class="card-body">
+          <span class="chip">Coronal</span>
+          <h3 id="coronal-title">Plano Coronal</h3>
+          <p>Separa anterior e posterior. Fundamental na análise de órbitas, seios paranasais e articulações periféricas.</p>
+          <div class="divider"></div>
+          <p class="muted"><strong>Exemplo clínico:</strong> avaliação de derrame pleural em TC torácica.</p>
+        </div>
+      </article>
+
+      <!-- Transversal -->
+      <article id="plano-transversal" class="card col-6" aria-labelledby="transversal-title">
+        <div class="card-media">Imagem – Plano Transversal</div>
+        <div class="card-body">
+          <span class="chip">Transversal</span>
+          <h3 id="transversal-title">Plano Transversal</h3>
+          <p>Separa superior e inferior. Base dos cortes axiais em TC/RM, permitindo medições precisas.</p>
+          <div class="divider"></div>
+          <p class="muted"><strong>Exemplo clínico:</strong> mensuração de lesões hepáticas e avaliação de hérnias discais.</p>
+        </div>
+      </article>
+
+      <!-- Oblíquo -->
+      <article id="plano-obliquo" class="card col-6" aria-labelledby="obliquo-title">
+        <div class="card-media">Imagem – Plano Oblíquo</div>
+        <div class="card-body">
+          <span class="chip">Oblíquo</span>
+          <h3 id="obliquo-title">Plano Oblíquo</h3>
+          <p>Cortes angulados customizados para otimizar a visualização de estruturas, como vasos ou ATM.</p>
+          <div class="divider"></div>
+          <p class="muted"><strong>Exemplo clínico:</strong> RM de ATM em plano oblíquo para disco articular.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HUESOS -->
+  <section id="huesos" class="wrap" aria-labelledby="huesos-title">
+    <div class="section-head">
+      <h2 id="huesos-title">Huesos</h2>
+      <p class="muted">Organização por regiões com foco em exemplos clínicos</p>
+    </div>
+
+    <div class="grid">
+      <article id="huesos-cranio" class="card col-4">
+        <div class="card-media">Crânio</div>
+        <div class="card-body">
+          <span class="chip">Crânio</span>
+          <p>Calvária e base do crânio; relevância para traumas e vias vasculonervosas.</p>
+          <ul>
+            <li>Fraturas de arco zigomático</li>
+            <li>Forames (ex.: jugular, espinhoso)</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="huesos-coluna" class="card col-4">
+        <div class="card-media">Coluna</div>
+        <div class="card-body">
+          <span class="chip">Coluna Vertebral</span>
+          <p>Vértebras cervicais, torácicas, lombares, sacro e cóccix; curvaturas e clínica das hérnias.</p>
+          <ul>
+            <li>Estenose do canal</li>
+            <li>Espondilolistese</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="huesos-torax" class="card col-4">
+        <div class="card-media">Tórax</div>
+        <div class="card-body">
+          <span class="chip">Tórax</span>
+          <p>Costelas, esterno e clavículas; relação com pulmões, coração e grandes vasos.</p>
+          <ul>
+            <li>Fraturas costais</li>
+            <li>Deformidades (pectus excavatum)</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="huesos-ms" class="card col-6">
+        <div class="card-media">Membros Superiores</div>
+        <div class="card-body">
+          <span class="chip">Membros Superiores</span>
+          <p>Úmero, rádio, ulna, carpos, metacarpos e falanges. 
+            Importância em quedas com mão espalmada.</p>
+          <ul>
+            <li>Fratura de Colles (rádio distal)</li>
+            <li>Luxação do ombro</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="huesos-mi" class="card col-6">
+        <div class="card-media">Membros Inferiores</div>
+        <div class="card-body">
+          <span class="chip">Membros Inferiores</span>
+          <p>Fêmur, patela, tíbia, fíbula e ossos do pé; alinhamento do eixo mecânico.</p>
+          <ul>
+            <li>Fratura de colo do fêmur</li>
+            <li>Entorses de tornozelo</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ATM -->
+  <section id="atm" class="wrap" aria-labelledby="atm-title">
+    <div class="section-head">
+      <h2 id="atm-title">ATM – Articulação Temporomandibular</h2>
+      <p class="muted">Estruturas, função e clínica (bruxismo, DTM)</p>
+    </div>
+
+    <div class="grid">
+      <article class="card col-6">
+        <div class="card-media">Esquema ATM</div>
+        <div class="card-body">
+          <span class="chip">Anatomia</span>
+          <p>Côndilo da mandíbula, fossa mandibular, disco articular, ligamentos (temporomandibular, esfenomandibular) e músculos (masseter, temporal, pterigoideos).</p>
+        </div>
+      </article>
+      <article class="card col-6">
+        <div class="card-media">Clínica ATM</div>
+        <div class="card-body">
+          <span class="chip">Relevância Clínica</span>
+          <p>DTM, estalos, limitação de abertura, dor referida. 
+            Planos oblíquos em RM para avaliar o disco e a relação côndilo-disco.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MATERIAIS & APPS -->
+  <section id="materiais" class="wrap" aria-labelledby="materiais-title">
+    <div class="section-head">
+      <h2 id="materiais-title">Materiais & Apps (reciclados e gratuitos)</h2>
+      <p class="muted">Uso criativo e sustentável de recursos</p>
+    </div>
+
+    <div class="grid">
+      <article class="card col-4">
+        <div class="card-media">ZygoteBody</div>
+        <div class="card-body">
+          <span class="chip">3D</span>
+          <p>Modelos 3D para capturas e gifs curtos explicativos. Embede as cenas com legendas próprias.</p>
+        </div>
+      </article>
+      <article class="card col-4">
+        <div class="card-media">BioDigital</div>
+        <div class="card-body">
+          <span class="chip">Interativo</span>
+          <p>Explorações guiadas. Reaproveite modelos públicos com créditos e anotações clínicas.</p>
+        </div>
+      </article>
+      <article class="card col-4">
+        <div class="card-body">
+          <span class="chip">Design</span>
+          <h3>Canva / PowerPoint</h3>
+          <p>Crie diagramas flat (setas, ícones) e exporte como PNG. Utilize layouts consistentes entre páginas.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VÍDEOS -->
+  <section id="videos" class="wrap" aria-labelledby="videos-title">
+    <div class="section-head">
+      <h2 id="videos-title">Vídeos com exemplos clínicos</h2>
+      <p class="muted">Explanações curtas conectando anatomia e prática</p>
+    </div>
+
+    <div class="grid">
+      <article class="card col-6">
+        <div class="card-media">Thumb Vídeo</div>
+        <div class="card-body">
+          <span class="chip">Planos</span>
+          <h3>Planos anatômicos na imagem</h3>
+          <p>Como escolher o plano ideal em TC/RM. 
+            <em>Substitua abaixo pelo embed do seu vídeo (YouTube/Vimeo).</em></p>
+          <div class="divider"></div>
+          <div class="responsive-video">
+            <!-- Exemplo de embed: substitua o src pelo seu link -->
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo de exemplo" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </article>
+
+      <article class="card col-6">
+        <div class="card-media">Thumb Vídeo</div>
+        <div class="card-body">
+          <span class="chip">ATM</span>
+          <h3>ATM: anatomia e clínica</h3>
+          <p>Disco articular, músculos da mastigação e DTM com casos práticos.</p>
+          <div class="divider"></div>
+          <div class="responsive-video">
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo de exemplo" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Portfólio Anatômico – 1º Semestre</strong><br>
+      Projeto educacional. Imagens e recursos com crédito aos autores originais. 
+      <div style="margin-top:10px; font-size:12px;">© 2025 Lucas – Uso acadêmico. Layout flat inspirado em galerias de design.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const burger = document.querySelector('.burger');
+    const menu = document.querySelector('#menu');
+    burger?.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // close mobile menu after click
+          menu.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
